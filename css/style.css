@@ -8,6 +8,10 @@
   --radius: 12px;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body{
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--text);
@@ -16,13 +20,11 @@ body{
   padding: 1rem;
 }
 
-/* Keep content readable on large screens WITHOUT breakpoints */
 .wrapper{
   max-width: 70rem;
   margin: 0 auto;
 }
 
-/* Skip link  */
 .skip-link{
   position: absolute;
   left: -999px;
@@ -39,26 +41,22 @@ body{
   z-index: 999;
 }
 
-/* Logo */
-.logo{
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.5rem;
+header{
+  margin-bottom: 1.5rem;
 }
 
+header > img,
 .logo img{
   width: clamp(120px, 28vw, 220px);
   height: auto;
-  border-radius: 0;
   display: block;
+  margin: 0 auto 0.75rem;
 }
-
-/* Typography */
 
 h1{
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   line-height: 1.2;
-  margin: 0.25rem 0 1rem;
+  margin: 0.75rem 0 0;
 }
 
 h2{
@@ -67,7 +65,9 @@ h2{
   margin: 0 0 0.5rem;
 }
 
-p{ margin: 0 0 1rem; }
+p{
+  margin: 0 0 1rem;
+}
 
 a{
   color: var(--um-blue);
@@ -80,65 +80,63 @@ a:focus{
   outline-offset: 3px;
 }
 
-/* Header / Nav */
-header{
+nav{
   margin-bottom: 1rem;
 }
 
+/* MOBILE FIRST: simple single-column nav */
 nav ul{
   display: flex;
-  flex-wrap: wrap;              /* makes it adapt to screen size */
-  gap: 0.5rem;
-  margin: 0.75rem 0 1.25rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+}
+
+nav li{
+  min-width: 0;
+  display: block;
 }
 
 nav a{
-  display: block;
-  padding: 0.75rem 0.9rem;      /* tap target size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;           
+  padding: 0 0.9rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   color: var(--text);
+  text-align: center;
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
-nav a:hover{
-  background: #e9edf2;
-}
-
-/* Active page indicator (accessible: not just color) */
-nav a[aria-current="page"]{
-  border: 2px solid var(--um-blue);
-  background: #e8eef8;
-  box-shadow: 0 0 0 2px rgba(0,39,76,0.15);
-}
-
-/* Main layout using GRID */
 main{
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  align-items: start;
+  grid-auto-rows: min-content;
 }
 
-/* Make sections into “cards” */
 main > section{
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1rem;
+  height: auto;
+  overflow-wrap: break-word;
 }
 
-/* Turn sections into a responsive grid */
-main{
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-}
-
-/* first section — make it full-width */
 main > section:first-of-type{
   grid-column: 1 / -1;
 }
 
-/* Lists inside sections (if use ul/li) */
 main ul{
   list-style: disc;
   padding-left: 1.2rem;
@@ -154,7 +152,6 @@ main img{
   display: block;
 }
 
-/* Footer */
 footer{
   margin-top: 2rem;
   padding-top: 1rem;
@@ -164,3 +161,68 @@ footer{
   text-align: center;
 }
 
+/* BACK-TO-TOP */
+html {
+  scroll-behavior: smooth;
+}
+
+#back-to-top{
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--um-blue);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+  z-index: 999;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+#back-to-top:focus{
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* DESKTOP / TABLET */
+@media (min-width: 700px){
+  body{
+    padding: 1.5rem;
+  }
+
+  /* switch nav to grid layout on larger screens so buttons form rows/cols */
+  nav ul{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  nav li{
+    display: flex;       
+  }
+
+  nav a{
+    height: 48px;        
+    width: 100%;
+    padding: 0 0.9rem;
+  }
+
+  main{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* keep first section full width on wide screens */
+  main > section:first-of-type{
+    grid-column: 1 / -1;
+  }
+}
